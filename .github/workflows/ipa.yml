@@ -38,7 +38,7 @@ jobs:
           set -euo pipefail
           APP="$RUNNER_TEMP/GlassCastBuild/Build/Products/Release-iphoneos/GlassCast.app"
           test -f "$APP/GlassCast"
-          lipo -verify_arch arm64 "$APP/GlassCast"
+          lipo "$APP/GlassCast" -verify_arch arm64
           plutil -lint "$APP/Info.plist"
           mkdir -p "$RUNNER_TEMP/package/Payload" output
           ditto "$APP" "$RUNNER_TEMP/package/Payload/GlassCast.app"
